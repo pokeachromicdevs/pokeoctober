@@ -942,23 +942,23 @@ GetMonAnimPointer:
 	call PokeAnim_IsEgg
 	jr z, .egg
 
-	ld c, BANK(UnownAnimationPointers) ; aka BANK(UnownAnimationIdlePointers)
+	lb bc, BANK(UnownAnimationPointers), BANK(UnownAnimationIdlePointers)
 	ld hl, UnownAnimationPointers - 2
 	ld de, UnownAnimationIdlePointers - 2
 	call PokeAnim_IsUnown
-	jr z, .unown
-	ld c, BANK(AnimationPointers) ; aka BANK(AnimationIdlePointers)
+	jr z, .check_idle
+
+	lb bc, BANK(AnimationPointers), BANK(AnimationIdlePointers)
 	ld hl, AnimationPointers - 2
 	ld de, AnimationIdlePointers - 2
-.unown
-
+.check_idle
 	ld a, [wPokeAnimIdleFlag]
 	and a
 	jr nz, .got_pointer
 	ld d, h
 	ld e, l
+	ld c, b
 .got_pointer
-
 	call PokeAnim_IsUnown
 	ld a, [wPokeAnimSpeciesOrUnown]
 	ld l, a

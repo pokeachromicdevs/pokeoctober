@@ -2351,14 +2351,11 @@ RestorePPEffect:
 
 .loop2
 	ld a, [wTempRestorePPItem]
-	push hl
 	call GetItemIndexFromID
 	cphl16 MAX_ELIXER
-	pop hl
 	jp z, Elixer_RestorePPofAllMoves
 	cphl16 ELIXER
 	jp z, Elixer_RestorePPofAllMoves
-
 	ld hl, TextJump_RaiseThePPOfWhichMove
 	ld a, [wTempRestorePPItem]
 	push hl
@@ -2576,7 +2573,7 @@ RestorePP:
 	ld a, [wTempRestorePPItem]
 	push hl
 	call GetItemIndexFromID
-	cp MYSTERY_BERRY
+	cphl16 MYSTERY_BERRY
 	pop hl
 	jr z, .restore_some
 

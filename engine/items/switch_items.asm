@@ -139,8 +139,7 @@ SwitchItemsInBag:
 	sub 99
 	push af
 	ld a, [wScrollingMenuCursorPosition]
-	call ItemSwitch_GetNthItem
-	inc hl
+	call ItemSwitch_GetItemQuantityPointer
 	ld [hl], 99
 	ld a, [wSwitchItem]
 	call ItemSwitch_GetItemQuantityPointer
@@ -285,7 +284,7 @@ ItemSwitch_GetItemQuantity:
 
 ItemSwitch_GetItemQuantityPointer:
 	push af
-	call ItemSwitch_GetItemFormatSize
+	call ItemSwitch_ConvertItemFormatToDW
 	ld a, c
 	cp 3
 	jr z, .item_16bit

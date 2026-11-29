@@ -792,7 +792,7 @@ NatuEvosAttacks:
 	db 0 ; no more level-up moves
 
 KatuEvosAttacks:
-	dbbw EVOLVE_ITEM, HEART_STONE, XATU
+	dbww EVOLVE_ITEM, HEART_STONE, XATU
 	db  0 ; no more evolutions
 	dbw 1, PECK
 	dbw 1, CONFUSION
@@ -883,7 +883,7 @@ TykerEvosAttacks:
 	db 0 ; no more level-up moves
 
 StraigarEvosAttacks:
-	dbbw EVOLVE_ITEM, THUNDER_STONE, GOROTORA
+	dbww EVOLVE_ITEM, THUNDER_STONE, GOROTORA
 	db 0 ; no more evolutions
 	dbw 1, TACKLE
 	dbw 1, TAIL_WHIP
@@ -1204,7 +1204,7 @@ AipomEvosAttacks:
 	db 0 ; no more level-up moves
 
 SunkernEvosAttacks:
-	dbbw EVOLVE_ITEM, SUN_STONE, SUNFLORA
+	dbww EVOLVE_ITEM, SUN_STONE, SUNFLORA
 	db 0 ; no more evolutions
 	dbw 1, ABSORB
 	dbw 4, GROWTH
@@ -1754,8 +1754,8 @@ CamouflakeEvosAttacks:
 	db 0 ; no more level-up moves
 	
 GermifrostEvosAttacks:
-	dbbw EVOLVE_ITEM, HEART_STONE, VEGELANCHE
-	dbbw EVOLVE_ITEM, POISON_STONE, SNOUWRBUN
+	dbww EVOLVE_ITEM, HEART_STONE, VEGELANCHE
+	dbww EVOLVE_ITEM, POISON_STONE, SNOUWRBUN
 	db 0 ; no more evolutions
 	dbw 1, ROLLOUT
 	dbw 1, GROWL
@@ -2010,7 +2010,7 @@ KingdraEvosAttacks:
 	db 0 ; no more level-up moves
 	
 AlumaidenEvosAttacks:
-    dbbw EVOLVE_ITEM, UP_GRADE, VALHALDRA ; LINKING_CORD: TODO
+    dbww EVOLVE_ITEM, UP_GRADE, VALHALDRA ; LINKING_CORD: TODO
 	db 0 ; no more evolutions
 	dbw 1, HEADBUTT
 	dbw 1, HAZE
