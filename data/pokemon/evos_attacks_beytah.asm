@@ -750,7 +750,7 @@ MunchlaxEvosAttacks:
 	db 0 ; no more level-up moves
 	
 MinccinoEvosAttacks:
-	dbbw EVOLVE_ITEM, HEART_STONE, CINCCINO
+	dbww EVOLVE_ITEM, HEART_STONE, CINCCINO
 	db 0 ; no more evolutions
 	dbw 1, POUND
 	dbw 1, GROWL
