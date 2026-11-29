@@ -2576,7 +2576,7 @@ RestorePP:
 	ld a, [wTempRestorePPItem]
 	push hl
 	call GetItemIndexFromID
-	cp MYSTERY_BERRY
+	cphl16 MYSTERY_BERRY
 	pop hl
 	jr z, .restore_some
 
