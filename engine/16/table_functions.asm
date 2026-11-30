@@ -146,20 +146,22 @@ ItemTableGarbageCollection:
 
 ; battle tower stuff should be here but this ROM hack doesn't care
 
+; check boxmons
+	ldh a, [hSRAMBank]
+	push af
+		ld a, BANK(sBox)
+		call GetSRAMBank
+		; save items for current box only, others are already 16bit
+		___conversion_bitmap_check_structs sBoxMon1Item, BOXMON_STRUCT_LENGTH, MONS_PER_BOX, .set_bit
+	pop af
+	call GetSRAMBank
+
 	ld a, BANK(wItemIndexTable)
 	ldh [rSVBK], a
 	___conversion_bitmap_free_unused wItemIndexTable, ITEM_TABLE
 
 	pop af
 	ldh [rSVBK], a
-
-; now for the save data
-	call GetSRAMBank
-	ldh a, [hSRAMBank]
-	push af
-		ld a, BANK(sBox)
-		___conversion_bitmap_check_structs sBoxMon1Item, BOXMON_STRUCT_LENGTH, MONS_PER_BOX, .set_bit
-	pop af
 
 	pop de
 	ret
