@@ -342,9 +342,10 @@ EvolveAfterBattle_MasterLoop:
 
 .dont_evolve_check
 	ld a, b
-	cp EVOLVE_STAT
-	jr nz, .skip_evolution_species_parameter
-	inc hl
+	cp EVOLVE_LEVEL
+	jr z, .skip_half_species_parameter
+	cp EVOLVE_HAPPINESS
+	jr z, .skip_half_species_parameter
 .skip_evolution_species_parameter
 	inc hl
 .skip_half_species_parameter
@@ -728,8 +729,10 @@ DetermineEvolutionItemResults::
 	call GetNextEvoAttackByte
 	and a
 	ret z
-	cp EVOLVE_STAT
-	jr z, .skip_species_two_parameters
+	cp EVOLVE_LEVEL
+	jr z, .skip_half_species_parameter
+	cp EVOLVE_HAPPINESS
+	jr z, .skip_half_species_parameter
 	cp EVOLVE_ITEM
 	jr nz, .skip_species_parameter
 	call GetNextEvoAttackByte
@@ -750,8 +753,6 @@ DetermineEvolutionItemResults::
 	ld e, l
 	ret
 
-.skip_species_two_parameters
-	inc hl
 .skip_species_parameter
 	inc hl
 .skip_half_species_parameter
