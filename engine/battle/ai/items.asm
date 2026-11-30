@@ -188,6 +188,8 @@ AI_TryItem:
 		ld h, [hl]
 		ld l, a
 		call GetItemIDFromIndex
+		ld h, a
+		ld a, [de]
 		cp h
 	pop hl
 	jr z, .has_item
@@ -198,6 +200,7 @@ AI_TryItem:
 		ld l, a
 		call GetItemIDFromIndex
 		ld h, a
+		ld a, [de]
 		cp h
 	pop hl
 	jr z, .has_item
@@ -297,7 +300,7 @@ AI_Items:
 	dw X_SPEED,      .XSpeed
 	dw X_SPECIAL,    .XSpecial
 	dw GUARD_SPEC,   .GuardSpec
-	db -1 ; end
+	dw -1 ; end
 
 .FullHeal:
 	call .Status
