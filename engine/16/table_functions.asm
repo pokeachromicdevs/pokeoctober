@@ -142,7 +142,8 @@ ItemTableGarbageCollection:
 	___conversion_bitmap_check_values .set_bit, \
 		wSwitchItem, wPackUsedItem, wTempMonItem, wMartItemID, wCurItem, \
 		wEnemyMonItem, wBattleMonItem, wWhichMomItem, wItemBallItemID, \
-		wContestMonItem
+		wContestMonItem, wScriptVar, wNamedObjectIndexBuffer, \
+		wEnemyTrainerItem1, wEnemyTrainerItem2
 
 ; battle tower stuff should be here but this ROM hack doesn't care
 
