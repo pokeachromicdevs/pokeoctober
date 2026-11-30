@@ -1,16 +1,15 @@
 npctrade: MACRO
-; dialog set, requested mon, offered mon, nickname, dvs, item, OT ID, OT name, gender requested
-	db \1
-	dw \2
-	dw \3
-	db \4
-	db \5
-	dw \6
-	db \7
+	db \1 ; dialog set
+	dw \2 ; requested mon
+	dw \3 ; offered mon
+	db \4 ; nickname
+	db \5 ; dvs
+	db \6 ; -"-
+	dw \7 ; item
 	shift
-	dw \7
-	db \8
-	db \9
+	dw \7 ; OT ID
+	db \8 ; OT name
+	db \9 ; gender requested
 	db 0
 ENDM
 
