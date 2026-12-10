@@ -3,6 +3,8 @@ DebugColorPicker::
 	and SELECT
 	jp nz, DebugMenu_TrainerPics
 DebugMenu_PokePics:
+	ld a, UNOWN_A
+	ld [wUnownLetter], a
 	ld a, LOW(BULBASAUR)
 	ldh [hDebugMenuDataBuffer + 1], a
 	xor a

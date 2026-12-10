@@ -1121,6 +1121,12 @@ Debug_FillDex:
 	ld de, ENGINE_POKEDEX
 	ld b, SET_FLAG
 	farcall EngineFlagAction
+	ld a, [wFirstUnownSeen]
+	and a
+	jr nz, .unown_ok
+	ld a, UNOWN_A
+	ld [wFirstUnownSeen], a
+.unown_ok
 ; set flags
 	ld hl, 0
 .loop
